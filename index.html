@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <!-- Input Panel -->
+            <div class="input-panel">
+                <h2>Input Parameters</h2>
+                <div class="form-container">
+                <div class="form-group">
+                    <label for="voltage">
+                        Acceleration Voltage
+                        <input type="text" id="voltage-input" value="200" class="value-input" data-min="0" data-max="400" data-unit="kV">
+                        <span class="unit-text">kV</span>, Equal to λ = <span id="wavelength-value">-</span> pm
+                    </label>
+                    <input type="range" id="voltage" min="0" max="400" value="200" step="0.1" class="slider">
+                    <div class="slider-labels">
+                        <span>0 kV</span>
+                        <span>400 kV</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cs">
+                        Spherical Aberration
+                        <input type="text" id="cs-input" value="2.7" class="value-input" data-min="0" data-max="5" data-unit="mm">
+                        <span class="unit-text">mm</span>
+                    </label>
+                    <input type="range" id="cs" min="0" max="5" value="2.7" step="0.1" class="slider">
+                    <div class="slider-labels">
+                        <span>0 mm</span>
+                        <span>5 mm</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cc">
+                        Chromatic Aberration
+                        <input type="text" id="cc-input" value="2.7" class="value-input" data-min="0" data-max="5" data-unit="mm">
+                        <span class="unit-text">mm</span>
+                    </label>
+                    <input type="range" id="cc" min="0" max="5" value="2.7" step="0.1" class="slider">
+                    <div class="slider-labels">
+                        <span>0 mm</span>
+                        <span>5 mm</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sourceSpread">
+                        Intrinsic Angular Spread
+                        <input type="text" id="sourceSpread-input" value="0.150" class="value-input" data-min="0" data-max="3" data-unit="mRad">
+                        <span class="unit-text">mRad</span>
+                    </label>
+                    <input type="range" id="sourceSpread" min="0" max="3" value="0.150" step="0.001" class="slider">
+                    <div class="slider-labels">
+                        <span>0 mRad</span>
+                        <span>3 mRad</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="energySpread">
+                        Source Energy Spread
+                        <input type="text" id="energySpread-input" value="0.7" class="value-input" data-min="0" data-max="3" data-unit="eV">
+                        <span class="unit-text">eV</span>
+                    </label>
+                    <input type="range" id="energySpread" min="0" max="3" value="0.7" step="0.01" class="slider">
+                    <div class="slider-labels">
+                        <span>0 eV</span>
+                        <span>3 eV</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="defocus" style="display: flex; align-items: center; justify-content: space-between;">
+                        <span style="display: flex; align-items: center;">
+                            -Defocus
+                            <input type="text" id="defocus-input" value="1" class="value-input" data-min="0" data-max="20" data-unit="μm">
+                            <span class="unit-text">μm</span>
+                        </span>
+                        <button type="button" id="scherzer-button" class="scherzer-button">
+                            Scherzer
+                        </button>
+                    </label>
+                    <input type="range" id="defocus" min="0" max="20" value="1" step="0.001" class="slider">
+                    <div class="slider-labels">
+                        <span>0 μm</span>
+                        <span>20 μm</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="amplitudeContrast">
+                        Amplitude Contrast Fraction
+                        <input type="text" id="amplitudeContrast-input" value="5" class="value-input" data-min="0" data-max="20" data-unit="%">
+                        <span class="unit-text">%</span>
+                    </label>
+                    <input type="range" id="amplitudeContrast" min="0" max="20" value="5" step="0.1" class="slider">
+                    <div class="slider-labels">
+                        <span>0%</span>
+                        <span>20%</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phaseShift">
+                        Phase Shift
+                        <input type="text" id="phaseShift-input" value="0" class="value-input" data-min="0" data-max="180" data-unit="°">
+                        <span class="unit-text">°</span>
+                    </label>
+                    <input type="range" id="phaseShift" min="0" max="180" value="0" step="1" class="slider">
+                    <div class="slider-labels">
+                        <span>0°</span>
+                        <span>180°</span>
+                    </div>
+                    <small>Zero for No Phase Plate</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="pixelSize" style="display: flex; align-items: center; gap: clamp(0.3rem, 0.6vw, 0.5rem); flex-wrap: wrap; font-size: clamp(0.65rem, min(1vw, 1vh), 0.85rem);">
+                        <span style="white-space: nowrap;">
+                            Pixel Size
+                            <input type="number" id="pixelSize" value="1.00" step="0.01" min="0.1" class="text-input pixel-size-input"> Å,
+                        </span>
+                        <span style="white-space: nowrap; font-size: clamp(0.6rem, min(0.9vw, 0.9vh), 0.8rem);">
+                            Equal to Nyquist Resolution of <span id="minResolution">-</span>/nm
+                        </span>
+                    </label>
+                </div>
+                </div>
+                
+                <div class="footer-section">
+                    <div class="university-emblems">
+                        <img src="output-onlinepngtools.png" alt="University Emblems" class="emblem-image">
+                    </div>
+                    
+                    <div class="copyright">
+                        <p>Web Application © AG Kastritis, courtesy of © <a href="https://www.lbem.ch/fileadmin/files/software/CTF-simul-simple.xls" target="_blank" rel="noopener noreferrer">Henning Stahlberg</a>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel">
+                <div class="chart-wrapper">
+                    <h3>CTF and Envelope Function vs Resolution</h3>
+                    <canvas id="ctfChart"></canvas>
+                </div>
+
+                <div class="chart-wrapper">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: clamp(0.25vh, 0.4vw, 0.35vh); position: relative;">
+                        <h3 style="margin: 0; position: absolute; left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none; font-size: clamp(0.7rem, min(1.3vw, 1.3vh), 0.9rem);">Enveloped CTF vs Resolution</h3>
+                        <label style="display: flex; align-items: center; gap: clamp(0.25rem, 0.4vw, 0.4rem); font-size: clamp(0.65rem, min(0.95vw, 0.95vh), 0.8rem); cursor: pointer; margin-left: auto; position: relative; z-index: 1;">
+                            <input type="checkbox" id="showSquared" style="cursor: pointer;">
+                            <span>Show (Enveloped CTF)²</span>
+                        </label>
+                    </div>
+                    <canvas id="envelopeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
